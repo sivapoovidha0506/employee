@@ -10,7 +10,7 @@ import Home from "./page/Home";
 const  App=()=> {
     const { isAuthenticated } = useAuth();
 
-  // Protected page
+  // Protected page asas
   if (!isAuthenticated) {
     return <Login />;
   }
