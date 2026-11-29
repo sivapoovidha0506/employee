@@ -145,7 +145,11 @@ await Promise.all([
     ]);
     setForm(emptyForm);
 
-    setSuccessMessage("Contact Added Successfully");
+   setSuccessMessage("Contact Added Successfully");
+
+setTimeout(() => {
+  setSuccessMessage("");
+}, 3000);
 
     setPage("Home");
 
@@ -236,8 +240,11 @@ const [hideDiv, setHideDiv]=useState("")
             <Link to={`/contact-show`}>Contacts List</Link>
           </form>
         </div>
-        {/* {hideDiv==="Siva" ? (
-        <div className="col-md-3"></div>):(<p>show</p>)} */}
+        {successMessage && (
+  <div className="alert alert-success">
+    {successMessage}
+  </div>
+)}
       </div>
     </div>
 

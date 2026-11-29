@@ -10,10 +10,10 @@ const ContactShow = () => {
     const [search, setSearch] = useState("")
     const [searchDebounce, setSearchDebounce] = useState("")
     const param = useParams()
-    // console.log(param)
-    console.log(param)
-
-
+    const [currentPage,setCurrentPage]=useState(1);
+    
+  
+   
 
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -24,6 +24,7 @@ const ContactShow = () => {
         }
     }, [search]);
 
+   
 
     // get data
     useEffect(() => {
@@ -39,8 +40,8 @@ const ContactShow = () => {
 
                 const data = await response.json();
                 console.log(data)
-                setContactList(data);
-
+                setContactList(data); 
+                
             }
             catch (error) {
                 console.log(error)
@@ -48,6 +49,34 @@ const ContactShow = () => {
         }
         getResponce()
     }, [])
+
+
+    
+                // tablepage
+
+ const recordsPerPage=5;
+                
+                const indexofLastRecords=currentPage*recordsPerPage;
+                console.log(indexofLastRecords);
+                
+                const indexofFirstRecords=indexofLastRecords-recordsPerPage;
+                console.log(indexofFirstRecords);
+                const currentRecords=contactList.slice(indexofFirstRecords,indexofLastRecords) || contactList.filter((contact) =>
+    contact.name.toLowerCase().includes(searchDebounce.toLowerCase()) || contact.age.includes(search) || contact.place.includes(search))
+                 console.log(currentRecords);
+                const totalPages=Math.ceil(contactList.length/recordsPerPage);
+               
+                const handlePrev=()=>{
+                    if(currentPage>1){
+                        setCurrentPage(currentPage-1)
+                    }
+                }
+                 const handleNext=()=>{
+                    if(currentPage < totalPages){
+                        setCurrentPage(currentPage+1)
+                    }
+                }
+
 
 
     const filteredContacts = contactList.filter((contact) =>
@@ -133,6 +162,8 @@ const ContactShow = () => {
         catch { }
     }
 
+// table pagination
+
 
     return (
         <div>
@@ -156,9 +187,9 @@ const ContactShow = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    {filteredContacts.length > 0 ? (
+                    {currentRecords.length > 0 ? (
                         <>
-                            {filteredContacts?.map((x: any, i: any) => (
+                            {currentRecords?.map((x: any, i: any) => (
                                 <tr key={x.id}>
                                     <td>{editID === x.id ? (
                                         <input
@@ -213,7 +244,14 @@ const ContactShow = () => {
                     )}
                 </tbody>
             </table>
-            
+            <button onClick={handlePrev}>Prev</button>
+            {Array.from(
+                {length:totalPages},
+                (_,index)=>index+1).map((page)=>(
+                    <button key={page} className={`btn ${currentPage===page ? "btn-success": "btn-outline-primary"}`} 
+                    onClick={()=>setCurrentPage(page)}> {page}</button>
+                ))}
+            <button onClick={handleNext}>Next</button>
 
         </div>
     )

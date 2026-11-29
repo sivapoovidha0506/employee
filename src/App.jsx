@@ -3,10 +3,18 @@ import {Routes,Route, BrowserRouter, Link} from "react-router-dom";
  import AddComments  from "./addcomments"
  import ContactShow from './components/contactShow'
  import 'bootstrap/dist/css/bootstrap.min.css'
-
+import { useAuth } from "./context/AuthContext";
+import Login from "./page/Login"
+import Home from "./page/Home";
  import ContactDetails from './components/contactDetails'
 const  App=()=> {
-   
+    const { isAuthenticated } = useAuth();
+
+  // Protected page
+  if (!isAuthenticated) {
+    return <Login />;
+  }
+  // return <Home />;
   return (
    <BrowserRouter>
     <Routes>
