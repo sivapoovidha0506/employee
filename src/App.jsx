@@ -10,17 +10,23 @@ import Home from "./page/Home";
 const  App=()=> {
     const { isAuthenticated } = useAuth();
 
-  // Protected page asas
+  
   if (!isAuthenticated) {
     return <Login />;
   }
   // return <Home />;
   return (
-   <BrowserRouter>
+    
     <Routes>
       <Route
       path="/contact"
       element={<Contact/>}>
+
+      </Route>
+ 
+      <Route
+      path="/login"
+      element={<Login/>}>
 
       </Route>
 
@@ -37,13 +43,13 @@ const  App=()=> {
       </Route>
 
       <Route      
-      path='/contact-details/:name/:id'
+      path='/contact-details/:id'
       element={<ContactDetails/>}/>
       <Route/>
 
 
       </Routes> 
-   </BrowserRouter>
+ 
   )
 }
 

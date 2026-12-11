@@ -22,6 +22,7 @@ console.log("http://localhost:3001/contacts/"+id)
 
         })
             const data=await response.json();
+            setGetinput(data)
             console.log(data)
 
     }
@@ -37,7 +38,12 @@ console.log("http://localhost:3001/contacts/"+id)
 
     return(
         <>
-        <div>Contact Detailes</div>
+        <div><h1>Contact Detailes</h1></div>
+        
+            <p>
+                {getInput.name}
+            </p>
+        
         </>
     )
 }

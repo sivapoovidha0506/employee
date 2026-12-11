@@ -2,16 +2,25 @@ import { useEffect, useState, useRef, useMemo } from "react";
 import { Link } from "react-router-dom"
 import { useDispatch, useSelector } from "react-redux";
 import { addContact } from "./components/contacts/contactSlice"
+import { useAuth } from "./context/AuthContext";
+import { useNavigate } from "react-router-dom";
 function Contact() {
   const lastSubmit=useRef(0)
   const emptyForm = {
     name: "",
     age: "",
     class: "",
-    place: ""
+    place: "",
+    user:""
   };
+   const { logout } = useAuth();
+  const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { items, selectedContact, error } = useSelector((state) => state.contacts)
+   const { items, error } = useSelector(
+    (state) => state.contacts
+  );
+  console.log(items)
+ 
   const [form, setForm] = useState(emptyForm);
   const [page, setPage] = useState("home")
   const [successMessage, setSuccessMessage] = useState("")
@@ -50,6 +59,8 @@ const [suggestion,setSuggestion]=useState([]);
 //   },1000)
 //  return () =>clearTimeout(timer)    
 // },[searches])
+
+
   useEffect(() => {
     const getContacts = async () => {
       try {
@@ -161,7 +172,18 @@ setTimeout(() => {
   }
 };
 const [hideDiv, setHideDiv]=useState("")
- 
+
+
+
+
+
+  const handleLogout = () => {
+    logout();
+    navigate("/", { replace: true });
+  };
+
+
+
   return (
 
     <div className="container-fluid c-f">
@@ -170,6 +192,19 @@ const [hideDiv, setHideDiv]=useState("")
           <img src="../hero-bg.jpg" className="img-fluid"/>
         </div>
         <div className="col-md-6 p-0">
+           {/* Top Header */}
+      <div className="d-flex justify-content-between align-items-center p-3 border-bottom">
+
+        <h4>Contact Dashboard</h4>
+
+        <button
+          className="btn btn-danger"
+          onClick={handleLogout}
+        >
+          Logout
+        </button>
+
+      </div>
           <h4 className="text-center">Add Student</h4>
           <form className="form-vertical">
             <div className="form-group">
@@ -224,7 +259,8 @@ const [hideDiv, setHideDiv]=useState("")
             </div>
             <div className="form-group">
               <label>hide</label>
-              <select className="form-group" onChange={(e)=>setHideDiv(e.target.value)}>
+              <select className="form-group" name="user"  value={form.user} onChange={handleChange}>
+                {/* <select className="form-group" name="user"  value={form.user} onChange={(e)=>setHideDiv(e.target.value)}> */}
                 <option>Select User</option>
                 <option value="Siva">Siva</option>
                 <option value="Poovidha">Poovidha</option>
@@ -251,3 +287,221 @@ const [hideDiv, setHideDiv]=useState("")
   )
 }
 export default Contact
+
+// import { useState } from "react";
+
+// const Contact = () => {
+
+//   const [form, setForm] = useState({
+//     name: "",
+//     age: "",
+//     mobile: "",
+//     address: ""
+//   });
+
+//   const [errors, setErrors] = useState({});
+
+//   // Handle input changes and validate automatically
+//   const handleChange = (e) => {
+//     const { name, value } = e.target;
+
+//     // Update form values
+//     setForm((prevForm) => ({
+//       ...prevForm,
+//       [name]: value
+//     }));
+
+//     // Validate individual fields
+//     setErrors((prevErrors) => {
+
+//       const newErrors = { ...prevErrors };
+
+//       if (name === "name") {
+//         newErrors.name = value.trim()
+//           ? ""
+//           : "Name is required";
+//       }
+
+//       if (name === "age") {
+//         newErrors.age =
+//           value && Number(value) > 0
+//             ? ""
+//             : "Enter a valid age";
+//       }
+
+//       if (name === "mobile") {
+//         newErrors.mobile =
+//           /^[0-9]{10}$/.test(value)
+//             ? ""
+//             : "Enter a valid 10-digit mobile number";
+//       }
+
+//       if (name === "address") {
+//         newErrors.address = value.trim()
+//           ? ""
+//           : "Address is required";
+//       }
+
+//       return newErrors;
+//     });
+//   };
+
+//   // Form validation
+//   const validate = () => {
+//     let newErrors = {};
+
+//     if (!form.name.trim()) {
+//       newErrors.name = "Name is required";
+//     }
+
+//     if (!form.age || Number(form.age) <= 0) {
+//       newErrors.age = "Enter a valid age";
+//     }
+
+//     if (!/^[0-9]{10}$/.test(form.mobile)) {
+//       newErrors.mobile = "Enter a valid 10-digit mobile number";
+//     }
+
+//     if (!form.address.trim()) {
+//       newErrors.address = "Address is required";
+//     }
+
+//     setErrors(newErrors);
+
+//     return Object.keys(newErrors).length === 0;
+//   };
+
+//   // Submit form
+//   const handleSubmit = (e) => {
+//     e.preventDefault();
+
+//     if (validate()) {
+
+//       console.log("Form Data:", form);
+
+//       alert("Form Submitted Successfully!");
+
+//       setForm({
+//         name: "",
+//         age: "",
+//         mobile: "",
+//         address: ""
+//       });
+
+//       setErrors({});
+//     }
+//   };
+
+//   // Reset form
+//   const handleReset = () => {
+//     setForm({
+//       name: "",
+//       age: "",
+//       mobile: "",
+//       address: ""
+//     });
+
+//     setErrors({});
+//   };
+
+//   return (
+//     <div className="container mt-5">
+
+//       <h2>User Registration Form</h2>
+
+//       <form onSubmit={handleSubmit}>
+
+//         {/* Name */}
+//         <div className="form-group mb-3">
+//           <label>Name</label>
+
+//           <input
+//             type="text"
+//             name="name"
+//             className="form-control"
+//             placeholder="Enter Name"
+//             value={form.name}
+//             onChange={handleChange}
+//           />
+
+//           <small className="text-danger">
+//             {errors.name}
+//           </small>
+//         </div>
+
+//         {/* Age */}
+//         <div className="form-group mb-3">
+//           <label>Age</label>
+
+//           <input
+//             type="number"
+//             name="age"
+//             className="form-control"
+//             placeholder="Enter Age"
+//             value={form.age}
+//             onChange={handleChange}
+//           />
+
+//           <small className="text-danger">
+//             {errors.age}
+//           </small>
+//         </div>
+
+//         {/* Mobile */}
+//         <div className="form-group mb-3">
+//           <label>Mobile Number</label>
+
+//           <input
+//             type="tel"
+//             name="mobile"
+//             className="form-control"
+//             placeholder="Enter Mobile Number"
+//             value={form.mobile}
+//             onChange={handleChange}
+//           />
+
+//           <small className="text-danger">
+//             {errors.mobile}
+//           </small>
+//         </div>
+
+//         {/* Address */}
+//         <div className="form-group mb-3">
+//           <label>Address</label>
+
+//           <textarea
+//             name="address"
+//             className="form-control"
+//             placeholder="Enter Address"
+//             value={form.address}
+//             onChange={handleChange}
+//           />
+
+//           <small className="text-danger">
+//             {errors.address}
+//           </small>
+//         </div>
+
+//         {/* Buttons */}
+//         <button
+//           type="submit"
+//           className="btn btn-primary"
+//         >
+//           Submit
+//         </button>
+
+//         <button
+//           type="button"
+//           className="btn btn-secondary ml-2"
+//           onClick={handleReset}
+//         >
+//           Reset
+//         </button>
+
+//       </form>
+
+//     </div>
+//   );
+// };
+
+// export default Contact;

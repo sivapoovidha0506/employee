@@ -1,6 +1,6 @@
 import { useRef, useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useDispatch,useSelector } from "react-redux";
 import { deleteContact } from "./contacts/contactSlice"
 const ContactShow = () => {
     const dispatch = useDispatch();
@@ -12,7 +12,10 @@ const ContactShow = () => {
     const param = useParams()
     const [currentPage,setCurrentPage]=useState(1);
     
-  
+    const {items,error}=useSelector(
+        (state)=>state.contacts
+    )
+   console.log(items);
    
 
     useEffect(() => {
@@ -61,9 +64,11 @@ const ContactShow = () => {
                 
                 const indexofFirstRecords=indexofLastRecords-recordsPerPage;
                 console.log(indexofFirstRecords);
-                const currentRecords=contactList.slice(indexofFirstRecords,indexofLastRecords) || contactList.filter((contact) =>
-    contact.name.toLowerCase().includes(searchDebounce.toLowerCase()) || contact.age.includes(search) || contact.place.includes(search))
-                 console.log(currentRecords);
+                const currentRecords=contactList.filter((contact) =>
+    contact.name.toLowerCase().includes(searchDebounce.toLowerCase()) || contact.age.includes(search) || contact.place.includes(search)).slice(indexofFirstRecords,indexofLastRecords)
+                 console.log(indexofFirstRecords,indexofLastRecords);
+    //              const filteredContacts = contactList.filter((contact) =>
+    // contact.name.toLowerCase().includes(searchDebounce.toLowerCase()) || contact.age.includes(search) || contact.place.includes(search))
                 const totalPages=Math.ceil(contactList.length/recordsPerPage);
                
                 const handlePrev=()=>{
@@ -88,19 +93,22 @@ const ContactShow = () => {
 
     // delete
     const handleDelete = useCallback(async (id:number) => {
-        // const confirmed = window.confirm("Are you sure delete?")
-        // if (!confirmed) return;
-        // setSuccessMessage("Deleted Successfully")
-        
+        const confirmed = window.confirm("Are you sure delete?")
+        if (!confirmed) return;
+        setSuccessMessage("Deleted Successfully")
+        console.log(!confirmed)
         try {
             await dispatch(deleteContact(id)).unwrap()
             setContactList((prev) =>
                 prev.filter((contact) =>
                 contact.id !== id))
-                setTimeout(() => {
-                setSuccessMessage("Deleted Successfully");
-            }, 500)
-            console.log(("Deleted Successfully"))
+            setSuccessMessage("Deleted Successfully")
+             
+
+            setTimeout(()=>{
+                setSuccessMessage("");
+            },1000)
+           
            
         }
         catch { }
